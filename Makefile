@@ -42,7 +42,7 @@ lock:  ## Gera/atualiza o uv.lock (commite o arquivo)
 	uv lock
 
 export:  ## Exporta requirements.txt para quem usa pip
-	uv export --no-hashes -o requirements.txt
+	uv export --no-hashes --frozen -o requirements.txt
 
 # --- Qualidade (espelha o CI) ----------------------------------------------
 lint:  ## Verifica lint e formatação (ruff) sem alterar arquivos
