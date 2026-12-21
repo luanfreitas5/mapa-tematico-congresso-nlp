@@ -1,8 +1,10 @@
 # =============================================================================
-# Tests — pytest na matriz Python × SO. Instala apenas o núcleo leve (sem o
-# extra `nlp`: torch/BERTopic/gensim); os testes `ml` são pulados via
-# `pytest.importorskip`. Cobertura mínima de 80% garantida pelo fail_under.
+# Tests — pytest na matriz Python (3.10–3.13) × SO (ubuntu/windows).
+# Cobertura mínima de 80% é garantida pelo fail_under do coverage (pyproject).
 # O upload para o Codecov roda apenas uma vez (ubuntu + 3.12).
+# Python 3.14 fica de fora até o numba (dependência transitiva do shap)
+# publicar suporte a ela.
+# Os testes usam apenas dados sintéticos: nada é baixado do INEP no CI.
 # =============================================================================
 name: Tests
 
@@ -23,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ["3.10", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
 
@@ -37,7 +39,7 @@ jobs:
         run: uv sync --dev
 
       - name: Rodar testes
-        run: uv run --no-sync pytest -m "not slow"
+        run: uv run pytest -m "not slow"
 
       - name: Upload de cobertura (Codecov)
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
