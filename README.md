@@ -4,7 +4,7 @@
 [![codecov](https://codecov.io/gh/luanfreitas5/mapa-tematico-congresso-nlp/graph/badge.svg)](https://codecov.io/gh/luanfreitas5/mapa-tematico-congresso-nlp)
 [![docs](https://github.com/luanfreitas5/mapa-tematico-congresso-nlp/actions/workflows/docs.yml/badge.svg)](https://luanfreitas5.github.io/mapa-tematico-congresso-nlp/)
 [![License](https://img.shields.io/github/license/luanfreitas5/mapa-tematico-congresso-nlp)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue) <!-- = matriz do CI (tests.yml) -->
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue) <!-- = matriz do CI (tests.yml) -->
 
 > **Resultado:** o BERTopic atinge coerência **c_v = 0,739 (IC 95%: 0,702–0,774)** nas ementas (17.482 documentos, 122 tópicos) e **0,666 (0,639–0,693)** nos discursos (44.269 documentos, 125 tópicos). **Ainda não há baseline (LDA/NMF)** para comparar, então não é possível afirmar que esses valores são bons — apenas que as ementas são mais coerentes e mais bem cobertas (25,3% de ruído) que os discursos (54,1%).
 
