@@ -58,10 +58,13 @@ jobs:
       - run: uv sync --dev
       - run: uv run bandit -r src -c pyproject.toml
       # Bloqueante: só dependências de runtime (o que vai para produção).
+      # CVE-2026-137940 (pillow <= 13.0.0): sem versão corrigida. Só afeta
+      # divisão/módulo do ImageMath, que este projeto não usa.
+      # Remover os --ignore-vuln quando houver versão corrigida.
       - name: pip-audit (runtime)
         run: |
           uv export --no-dev --no-emit-project --frozen -o requirements-runtime.txt
-          uv run pip-audit -r requirements-runtime.txt --no-deps --disable-pip
+          uv run pip-audit -r requirements-runtime.txt --no-deps --disable-pip --ignore-vuln CVE-2026-137940
 
   security-dev:
     name: Security (pip-audit, dev — informativo)
@@ -76,7 +79,7 @@ jobs:
           cache-dependency-glob: "uv.lock"
           python-version: "3.12"
       - run: uv sync --dev
-      - run: uv run pip-audit
+      - run: uv run pip-audit --ignore-vuln CVE-2026-137940
 
   quality:
     name: Dead code, complexity & docstrings

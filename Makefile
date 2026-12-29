@@ -60,7 +60,7 @@ typecheck:  ## Type checking estático (basedPyright)
 # limita a versão; as correções (83.0.0 / 84.1.0) não é instalável. Reavaliar ao atualizar o torch.
 security:  ## Análise de segurança (bandit + pip-audit)
 	uv run bandit -c pyproject.toml -r src
-	uv run pip-audit --ignore-vuln PYSEC-2026-3447 --ignore-vuln GHSA-xmj3-9gf7-h52w
+	uv run pip-audit --ignore-vuln CVE-2026-137940 --ignore-vuln PYSEC-2026-3447 --ignore-vuln GHSA-xmj3-9gf7-h52w
 
 quality:  ## Código morto, modernização, complexidade e docstrings (vulture, refurb, xenon, interrogate)
 	uv run vulture
